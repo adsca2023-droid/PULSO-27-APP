@@ -1,1 +1,4 @@
-{}
+{
+  "android": { "version": "0.2.0", "url": "https://adsca2023-droid.github.io/PULSO-27-APP/PULSO-27-Android.apk" },
+  "windows": { "version": "0.2.0", "url": "https://github.com/adsca2023-droid/PULSO-27-APP/releases/download/v0.2.0/PULSO-27-Windows.exe" }
+}
