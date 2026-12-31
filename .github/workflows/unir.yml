@@ -1,0 +1,15 @@
+name: Unir instalador de Windows
+on: { push: { branches: ['windows-*'] } }
+permissions: { contents: write }
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat parte-* > PULSO-27-Windows.exe
+          echo "$(cat sha256)  PULSO-27-Windows.exe" | sha256sum -c
+          V=v$(cat version)
+          gh release delete "$V" --yes --cleanup-tag || true
+          gh release create "$V" PULSO-27-Windows.exe --target main --title "PULSO 27 $V" --notes "Instalador para Windows"
+        env: { GH_TOKEN: '${{ github.token }}' }
