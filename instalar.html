@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="./icon.png" />
+    <title>Instalar PULSO 27</title>
+    <style>
+      :root { --page: #f3f5f1; --card: #fff; --ink: #17211d; --ink-2: #59645f; --line: #dbe0da; --accent: #14594a; --on: #fff; }
+      @media (prefers-color-scheme: dark) { :root { --page: #0d110f; --card: #191919; --ink: #ecf0ed; --ink-2: #a0a9a4; --line: #333a36; --accent: #7fd0b6; --on: #0a1f19; } }
+      body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, Roboto, 'Segoe UI', sans-serif; }
+      main { max-width: 620px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 16px; }
+      h1 { font-size: 1.8rem; line-height: 1.15; margin: 0; } h2 { font-size: 1.2rem; margin: 0; } p, ol { margin: 0; } ol { padding-left: 1.3em; display: grid; gap: 6px; }
+      section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
+      section.mine { order: -1; border: 2px solid var(--accent); }
+      header { order: -2; } header p, small { color: var(--ink-2); }
+      a.go { display: block; text-align: center; background: var(--accent); color: var(--on); text-decoration: none; font-weight: 600; border-radius: 10px; padding: 13px; }
+      :focus-visible { outline: 3px solid #d9480f; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Instalar PULSO 27</h1>
+        <p>Elige tu aparato. Después, crea tu cuenta en Ajustes con tu correo y una contraseña.</p>
+      </header>
+      <section id="iphone">
+        <h2>iPhone</h2>
+        <ol>
+          <li>Abre esta página en <b>Safari</b>.</li>
+          <li>Pulsa «Abrir PULSO 27».</li>
+          <li>Pulsa el botón <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</li>
+          <li>Ábrela siempre desde ese icono y crea ahí tu cuenta.</li>
+        </ol>
+        <a class="go" href="./">Abrir PULSO 27</a>
+        <small>Se actualiza sola. En iPhone, los avisos y el GPS funcionan solo con la app abierta y la pantalla encendida.</small>
+      </section>
+      <section id="android">
+        <h2>Android</h2>
+        <a class="go" href="./PULSO-27-Android.apk" download>Descargar para Android</a>
+        <ol>
+          <li>Abre el archivo descargado.</li>
+          <li>Si el móvil lo pide, permite instalar aplicaciones desde el navegador.</li>
+          <li>Pulsa Instalar.</li>
+        </ol>
+        <small>Cuando haya una versión nueva, la app te avisará.</small>
+      </section>
+      <section id="windows">
+        <h2>Ordenador con Windows</h2>
+        <a class="go" id="exe" href="#">Descargar para Windows</a>
+        <p>Si Windows dice que no conoce la app, pulsa «Más información» y «Ejecutar de todas formas».</p>
+      </section>
+    </main>
+    <script>
+      const ua = navigator.userAgent;
+      const mine = /Android/.test(ua) ? 'android' : /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Windows/.test(ua) ? 'windows' : '';
+      if (mine) document.getElementById(mine).classList.add('mine');
+      fetch('./version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
+        if (v.windows) document.getElementById('exe').href = v.windows.url; else document.getElementById('windows').hidden = true;
+      }).catch(() => {});
+    </script>
+  </body>
+</html>
